@@ -1,5 +1,6 @@
 const express = require('express')
 const Html = require('@kitajs/html')
+const db = require('../lib/db')
 const router = express.Router()
 
 const FRUITS = [
@@ -11,7 +12,6 @@ const FRUITS = [
 ]
 
 let count = 0
-let todos = []
 
 // --- Counter ---
 
@@ -47,8 +47,7 @@ router.post('/todos', (req, res) => {
   const text = req.body.text?.trim()
   if (!text) return res.status(400).type('html').send('')
 
-  const id = Date.now()
-  todos.unshift({ id, text })
+  const { lastInsertRowid: id } = db.prepare('INSERT INTO todos (text) VALUES (?)').run(text)
 
   const html = (
     <li class="todo-list__item" id={`todo-${id}`}>
@@ -66,8 +65,7 @@ router.post('/todos', (req, res) => {
 })
 
 router.delete('/todos/:id', (req, res) => {
-  const id = Number(req.params.id)
-  todos = todos.filter(t => t.id !== id)
+  db.prepare('DELETE FROM todos WHERE id = ?').run(Number(req.params.id))
   res.type('html').send('')
 })
 

@@ -1,6 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const { render } = require("../lib/render");
+const db = require("../lib/db");
 const Home = require("../views/pages/Home");
 const Examples = require("../views/pages/Examples");
 
@@ -12,7 +13,8 @@ router.get("/", (req, res) => {
 });
 
 router.get("/examples", (req, res) => {
-  const html = render(res, Examples);
+  const todos = db.prepare("SELECT * FROM todos ORDER BY id DESC").all();
+  const html = render(res, Examples, { todos });
   res.type("html").send(html);
 });
 

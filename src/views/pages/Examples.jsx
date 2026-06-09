@@ -1,7 +1,7 @@
 const Html = require('@kitajs/html')
 const Base = require('../layouts/Base')
 
-function Examples() {
+function Examples({ todos = [] }) {
   return (
     <Base title="Examples — Node HTMX">
       <h1 class="page-title">HTMX Examples</h1>
@@ -42,7 +42,20 @@ function Examples() {
             <button type="submit" class="btn btn--primary">Add</button>
           </div>
         </form>
-        <ul id="todo-list" class="todo-list"></ul>
+        <ul id="todo-list" class="todo-list">
+          {todos.map(todo => (
+            <li class="todo-list__item" id={`todo-${todo.id}`}>
+              <span class="todo-list__text">{todo.text}</span>
+              <button
+                class="btn btn--danger btn--sm"
+                hx-delete={`/api/todos/${todo.id}`}
+                hx-target={`#todo-${todo.id}`}
+                hx-swap="outerHTML swap:200ms"
+                hx-confirm="Delete this item?"
+              >Delete</button>
+            </li>
+          )).join('')}
+        </ul>
       </section>
 
       <section class="card">
