@@ -1,0 +1,23 @@
+{
+  "name": "node-htmx",
+  "version": "1.0.0",
+  "description": "Node.js + Express + JSX + HTMX + SCSS boilerplate",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "concurrently nodemon dev:styles",
+    "dev:styles": "sass --watch styles/main.scss:public/css/main.css --style compressed"
+  },
+  "dependencies": {
+    "@babel/core": "^7.24.0",
+    "@babel/preset-react": "^7.24.0",
+    "@babel/register": "^7.24.0",
+    "@kitajs/html": "^4.2.13",
+    "express": "^4.19.0"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0",
+    "nodemon": "^3.1.0",
+    "sass": "^1.77.0"
+  }
+}
